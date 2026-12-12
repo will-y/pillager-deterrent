@@ -4,13 +4,12 @@ import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Sets;
 import dev.willyelton.pillagerdeterrent.config.PillagerDeterrentConfig;
 import dev.willyelton.pillagerdeterrent.mixin.BlockEntityTypeAccessor;
-import dev.willyelton.pillagerdeterrent.mixin.PoiTypesInvoker;
 import eu.midnightdust.lib.config.MidnightConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.state.BlockState;
@@ -33,7 +32,7 @@ public class PillagerDeterrent implements ModInitializer {
         ModBlocks.init();
         MidnightConfig.init(MODID, PillagerDeterrentConfig.class);
 
-        PoiTypesInvoker.invokeRegister(BuiltInRegistries.POINT_OF_INTEREST_TYPE, PILLAGER_DETERRENT_POI_KEY, getPOIBlockStates(), 0, 1);
+        PoiTypes.register(PILLAGER_DETERRENT_POI_KEY, getPOIBlockStates(), 0, 1);
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register((creativeTab) -> {
